@@ -1,0 +1,22 @@
+name: Code Intelligence
+
+on:
+  push:
+
+jobs:
+  scip-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: .go-version
+
+      - name: Generate and upload SCIP index
+        uses: sourcegraph/scip-go-action@v1
+        with:
+          upload: true
+          sourcegraph-url: ${{ secrets.SRC_ENDPOINT }}
+          sourcegraph-token: ${{ secrets.SRC_ACCESS_TOKEN }}
+
